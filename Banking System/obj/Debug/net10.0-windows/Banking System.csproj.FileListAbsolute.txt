@@ -1,0 +1,16 @@
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\Banking System.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\Banking System.AssemblyInfoInputs.cache
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\Banking System.AssemblyInfo.cs
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\Banking System.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\source\repos\Banking System\Banking System\bin\Debug\net10.0-windows\Banking System.exe
+C:\Users\Administrator\source\repos\Banking System\Banking System\bin\Debug\net10.0-windows\Banking System.deps.json
+C:\Users\Administrator\source\repos\Banking System\Banking System\bin\Debug\net10.0-windows\Banking System.runtimeconfig.json
+C:\Users\Administrator\source\repos\Banking System\Banking System\bin\Debug\net10.0-windows\Banking System.dll
+C:\Users\Administrator\source\repos\Banking System\Banking System\bin\Debug\net10.0-windows\Banking System.pdb
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\BankingSystem.DashboardForm.resources
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\Banking System.csproj.GenerateResource.cache
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\Banking System.dll
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\refint\Banking System.dll
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\Banking System.pdb
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\Banking System.genruntimeconfig.cache
+C:\Users\Administrator\source\repos\Banking System\Banking System\obj\Debug\net10.0-windows\ref\Banking System.dll
