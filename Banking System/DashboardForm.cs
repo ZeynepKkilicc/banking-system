@@ -19,7 +19,7 @@ namespace BankingSystem
         private void BuildUI()
         {
             this.Controls.Clear();
-            this.Text = $"🏦 Banking System – Hoş geldin, {bank.LoggedInCustomer.FullName}";
+            this.Text = $"Banking System – Welcome, {bank.LoggedInCustomer.FullName}";
             this.Size = new Size(800, 580);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = Color.FromArgb(240, 244, 248);
@@ -33,7 +33,7 @@ namespace BankingSystem
             this.Controls.Add(header);
 
             Label lblTitle = new Label();
-            lblTitle.Text = "🏦 BANKING SYSTEM";
+            lblTitle.Text = "BANKING SYSTEM";
             lblTitle.Font = new Font("Segoe UI", 16, FontStyle.Bold);
             lblTitle.ForeColor = Color.White;
             lblTitle.AutoSize = true;
@@ -41,15 +41,15 @@ namespace BankingSystem
             header.Controls.Add(lblTitle);
 
             Label lblUser = new Label();
-            lblUser.Text = $"👤 {bank.LoggedInCustomer.FullName}";
+            lblUser.Text = $"Welcome, {bank.LoggedInCustomer.FullName}";
             lblUser.Font = new Font("Segoe UI", 10);
             lblUser.ForeColor = Color.FromArgb(180, 210, 255);
             lblUser.AutoSize = true;
-            lblUser.Location = new Point(540, 10);
+            lblUser.Location = new Point(500, 10);
             header.Controls.Add(lblUser);
 
             Button btnLogout = new Button();
-            btnLogout.Text = "Çıkış";
+            btnLogout.Text = "Logout";
             btnLogout.Font = new Font("Segoe UI", 9);
             btnLogout.Size = new Size(80, 30);
             btnLogout.Location = new Point(690, 22);
@@ -71,7 +71,7 @@ namespace BankingSystem
             this.Controls.Add(balanceCard);
 
             Label lblBalTitle = new Label();
-            lblBalTitle.Text = "Toplam Bakiye";
+            lblBalTitle.Text = "Total Balance";
             lblBalTitle.Font = new Font("Segoe UI", 10);
             lblBalTitle.ForeColor = Color.FromArgb(180, 210, 255);
             lblBalTitle.AutoSize = true;
@@ -79,7 +79,7 @@ namespace BankingSystem
             balanceCard.Controls.Add(lblBalTitle);
 
             Label lblBalance = new Label();
-            lblBalance.Text = $"₺ {totalBalance:N2}";
+            lblBalance.Text = $"$ {totalBalance:N2}";
             lblBalance.Font = new Font("Segoe UI", 26, FontStyle.Bold);
             lblBalance.ForeColor = Color.White;
             lblBalance.AutoSize = true;
@@ -87,7 +87,7 @@ namespace BankingSystem
             balanceCard.Controls.Add(lblBalance);
 
             Label lblAccCount = new Label();
-            lblAccCount.Text = $"📂 {accounts.Count} Hesap";
+            lblAccCount.Text = $"{accounts.Count} Account(s)";
             lblAccCount.Font = new Font("Segoe UI", 10);
             lblAccCount.ForeColor = Color.FromArgb(200, 220, 255);
             lblAccCount.AutoSize = true;
@@ -95,16 +95,16 @@ namespace BankingSystem
             balanceCard.Controls.Add(lblAccCount);
 
             Label lblMenu = new Label();
-            lblMenu.Text = "İşlemler";
+            lblMenu.Text = "Quick Actions";
             lblMenu.Font = new Font("Segoe UI", 12, FontStyle.Bold);
             lblMenu.ForeColor = Color.FromArgb(30, 30, 80);
             lblMenu.AutoSize = true;
             lblMenu.Location = new Point(30, 205);
             this.Controls.Add(lblMenu);
 
-            string[] icons  = { "🏦", "➕", "💰", "💸", "🔄", "📋" };
-            string[] titles = { "Hesaplarım", "Hesap Aç", "Para Yatır", "Para Çek", "Transfer", "İşlem Geçmişi" };
-            Color[]  colors = {
+            string[] icons = { "🏦", "➕", "💰", "💸", "🔄", "📋" };
+            string[] titles = { "My Accounts", "Open Account", "Deposit", "Withdraw", "Transfer", "Transaction History" };
+            Color[] colors = {
                 Color.FromArgb(26, 86, 219),
                 Color.FromArgb(5, 150, 105),
                 Color.FromArgb(217, 119, 6),
@@ -172,13 +172,9 @@ namespace BankingSystem
         private void OpenForm(Form form)
         {
             form.ShowDialog(this);
-            BuildUI(); // Bakiyeyi yenile
+            BuildUI();
         }
 
-        private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            this.ResumeLayout(false);
-        }
+        private void InitializeComponent() { this.SuspendLayout(); this.ResumeLayout(false); }
     }
 }

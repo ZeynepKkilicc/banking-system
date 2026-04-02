@@ -3,24 +3,21 @@ using System.Collections.Generic;
 
 namespace BankingSystem
 {
-    // Hesap türleri
     public enum AccountType
     {
-        Checking,   // Vadesiz
-        Savings     // Vadeli / Tasarruf
+        Checking,
+        Savings
     }
 
     public class Account
     {
         public int AccountID { get; set; }
-        public string AccountNumber { get; set; }   // Örn: "TRK-10001"
-        public int OwnerCustomerID { get; set; }    // Hangi müşteriye ait
+        public string AccountNumber { get; set; }
+        public int OwnerCustomerID { get; set; }
         public AccountType Type { get; set; }
         public decimal Balance { get; set; }
         public DateTime OpenedDate { get; set; }
         public bool IsActive { get; set; }
-
-        // Bu hesaba ait tüm işlemler
         public List<Transaction> Transactions { get; set; }
 
         public Account()
@@ -36,7 +33,7 @@ namespace BankingSystem
             OwnerCustomerID = customerID;
             Type = type;
             Balance = initialBalance;
-            AccountNumber = $"TRK-{10000 + id}";
+            AccountNumber = $"ACC-{10000 + id}";
             OpenedDate = DateTime.Now;
             IsActive = true;
             Transactions = new List<Transaction>();
@@ -44,7 +41,7 @@ namespace BankingSystem
 
         public override string ToString()
         {
-            return $"{AccountNumber} | {Type} | Bakiye: {Balance:C2}";
+            return $"{AccountNumber} | {Type} | Balance: {Balance:C2}";
         }
     }
 }

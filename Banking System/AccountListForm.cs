@@ -17,14 +17,13 @@ namespace BankingSystem
 
         private void BuildUI()
         {
-            this.Text = "🏦 Hesaplarım";
+            this.Text = "My Accounts";
             this.Size = new Size(650, 480);
             this.StartPosition = FormStartPosition.CenterParent;
             this.BackColor = Color.FromArgb(240, 244, 248);
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
 
-            // Header
             Panel header = new Panel();
             header.BackColor = Color.FromArgb(26, 86, 219);
             header.Size = new Size(650, 60);
@@ -32,16 +31,14 @@ namespace BankingSystem
             this.Controls.Add(header);
 
             Label lblH = new Label();
-            lblH.Text = "🏦 Hesaplarım";
+            lblH.Text = "My Accounts";
             lblH.Font = new Font("Segoe UI", 14, FontStyle.Bold);
             lblH.ForeColor = Color.White;
             lblH.AutoSize = true;
             lblH.Location = new Point(20, 15);
             header.Controls.Add(lblH);
 
-            // DataGridView
             DataGridView grid = new DataGridView();
-            grid.Name = "grid";
             grid.Size = new Size(600, 310);
             grid.Location = new Point(25, 80);
             grid.ReadOnly = true;
@@ -59,28 +56,21 @@ namespace BankingSystem
             grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 247, 255);
             this.Controls.Add(grid);
 
-            grid.Columns.Add("No", "Hesap No");
-            grid.Columns.Add("Tur", "Tür");
-            grid.Columns.Add("Bakiye", "Bakiye");
-            grid.Columns.Add("Tarih", "Açılış Tarihi");
+            grid.Columns.Add("No", "Account No");
+            grid.Columns.Add("Type", "Type");
+            grid.Columns.Add("Balance", "Balance");
+            grid.Columns.Add("Date", "Opened Date");
             grid.Columns["No"].Width = 130;
-            grid.Columns["Tur"].Width = 100;
-            grid.Columns["Bakiye"].Width = 150;
-            grid.Columns["Tarih"].Width = 180;
+            grid.Columns["Type"].Width = 100;
+            grid.Columns["Balance"].Width = 150;
+            grid.Columns["Date"].Width = 180;
 
             var accounts = bank.GetAccountsByCustomer(bank.LoggedInCustomer.CustomerID);
             foreach (var acc in accounts)
-            {
-                grid.Rows.Add(
-                    acc.AccountNumber,
-                    acc.Type == AccountType.Checking ? "Vadesiz" : "Tasarruf",
-                    $"₺ {acc.Balance:N2}",
-                    acc.OpenedDate.ToString("dd.MM.yyyy HH:mm")
-                );
-            }
+                grid.Rows.Add(acc.AccountNumber, acc.Type.ToString(), $"$ {acc.Balance:N2}", acc.OpenedDate.ToString("MM/dd/yyyy HH:mm"));
 
             Label lblInfo = new Label();
-            lblInfo.Text = $"Toplam {accounts.Count} hesap bulundu.";
+            lblInfo.Text = $"{accounts.Count} account(s) found.";
             lblInfo.Font = new Font("Segoe UI", 9);
             lblInfo.ForeColor = Color.Gray;
             lblInfo.AutoSize = true;
@@ -88,7 +78,7 @@ namespace BankingSystem
             this.Controls.Add(lblInfo);
 
             Button btnClose = new Button();
-            btnClose.Text = "Kapat";
+            btnClose.Text = "Close";
             btnClose.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             btnClose.Size = new Size(120, 38);
             btnClose.Location = new Point(505, 393);

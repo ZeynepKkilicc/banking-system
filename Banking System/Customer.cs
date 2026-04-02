@@ -5,15 +5,12 @@ namespace BankingSystem
 {
     public class Customer
     {
-        // Her müşterinin benzersiz ID'si
         public int CustomerID { get; set; }
         public string FullName { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
         public string Password { get; set; }
         public DateTime CreatedDate { get; set; }
-
-        // Müşterinin birden fazla hesabı olabilir
         public List<Account> Accounts { get; set; }
 
         public Customer()

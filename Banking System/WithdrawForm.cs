@@ -17,7 +17,7 @@ namespace BankingSystem
 
         private void BuildUI()
         {
-            this.Text = "💸 Para Çek";
+            this.Text = "Withdraw";
             this.Size = new Size(440, 420);
             this.StartPosition = FormStartPosition.CenterParent;
             this.BackColor = Color.FromArgb(240, 244, 248);
@@ -31,61 +31,61 @@ namespace BankingSystem
             this.Controls.Add(header);
 
             Label lblH = new Label();
-            lblH.Text = "💸 Para Çek";
+            lblH.Text = "Withdraw Funds";
             lblH.Font = new Font("Segoe UI", 14, FontStyle.Bold);
             lblH.ForeColor = Color.White;
             lblH.AutoSize = true;
             lblH.Location = new Point(20, 15);
             header.Controls.Add(lblH);
 
-            Label lblHesap = new Label();
-            lblHesap.Text = "Hesap Seçin";
-            lblHesap.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-            lblHesap.ForeColor = Color.FromArgb(60, 60, 100);
-            lblHesap.AutoSize = true;
-            lblHesap.Location = new Point(40, 85);
-            this.Controls.Add(lblHesap);
+            Label lblAcc = new Label();
+            lblAcc.Text = "Select Account";
+            lblAcc.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblAcc.ForeColor = Color.FromArgb(60, 60, 100);
+            lblAcc.AutoSize = true;
+            lblAcc.Location = new Point(40, 85);
+            this.Controls.Add(lblAcc);
 
-            ComboBox cmbHesap = new ComboBox();
-            cmbHesap.Font = new Font("Segoe UI", 10);
-            cmbHesap.Size = new Size(355, 35);
-            cmbHesap.Location = new Point(40, 107);
-            cmbHesap.DropDownStyle = ComboBoxStyle.DropDownList;
+            ComboBox cmbAcc = new ComboBox();
+            cmbAcc.Font = new Font("Segoe UI", 10);
+            cmbAcc.Size = new Size(355, 35);
+            cmbAcc.Location = new Point(40, 107);
+            cmbAcc.DropDownStyle = ComboBoxStyle.DropDownList;
             var accounts = bank.GetAccountsByCustomer(bank.LoggedInCustomer.CustomerID);
             foreach (var acc in accounts)
-                cmbHesap.Items.Add($"{acc.AccountNumber} – ₺{acc.Balance:N2}");
-            if (cmbHesap.Items.Count > 0) cmbHesap.SelectedIndex = 0;
-            this.Controls.Add(cmbHesap);
+                cmbAcc.Items.Add($"{acc.AccountNumber} – ${acc.Balance:N2}");
+            if (cmbAcc.Items.Count > 0) cmbAcc.SelectedIndex = 0;
+            this.Controls.Add(cmbAcc);
 
-            Label lblTutar = new Label();
-            lblTutar.Text = "Çekilecek Tutar (₺)";
-            lblTutar.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-            lblTutar.ForeColor = Color.FromArgb(60, 60, 100);
-            lblTutar.AutoSize = true;
-            lblTutar.Location = new Point(40, 157);
-            this.Controls.Add(lblTutar);
+            Label lblAmount = new Label();
+            lblAmount.Text = "Amount ($)";
+            lblAmount.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblAmount.ForeColor = Color.FromArgb(60, 60, 100);
+            lblAmount.AutoSize = true;
+            lblAmount.Location = new Point(40, 157);
+            this.Controls.Add(lblAmount);
 
-            TextBox txtTutar = new TextBox();
-            txtTutar.Font = new Font("Segoe UI", 11);
-            txtTutar.Size = new Size(355, 35);
-            txtTutar.Location = new Point(40, 179);
-            txtTutar.BorderStyle = BorderStyle.FixedSingle;
-            this.Controls.Add(txtTutar);
+            TextBox txtAmount = new TextBox();
+            txtAmount.Font = new Font("Segoe UI", 11);
+            txtAmount.Size = new Size(355, 35);
+            txtAmount.Location = new Point(40, 179);
+            txtAmount.BorderStyle = BorderStyle.FixedSingle;
+            this.Controls.Add(txtAmount);
 
-            Label lblAciklama = new Label();
-            lblAciklama.Text = "Açıklama (opsiyonel)";
-            lblAciklama.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-            lblAciklama.ForeColor = Color.FromArgb(60, 60, 100);
-            lblAciklama.AutoSize = true;
-            lblAciklama.Location = new Point(40, 229);
-            this.Controls.Add(lblAciklama);
+            Label lblDesc = new Label();
+            lblDesc.Text = "Description (optional)";
+            lblDesc.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblDesc.ForeColor = Color.FromArgb(60, 60, 100);
+            lblDesc.AutoSize = true;
+            lblDesc.Location = new Point(40, 229);
+            this.Controls.Add(lblDesc);
 
-            TextBox txtAciklama = new TextBox();
-            txtAciklama.Font = new Font("Segoe UI", 11);
-            txtAciklama.Size = new Size(355, 35);
-            txtAciklama.Location = new Point(40, 251);
-            txtAciklama.BorderStyle = BorderStyle.FixedSingle;
-            this.Controls.Add(txtAciklama);
+            TextBox txtDesc = new TextBox();
+            txtDesc.Font = new Font("Segoe UI", 11);
+            txtDesc.Size = new Size(355, 35);
+            txtDesc.Location = new Point(40, 251);
+            txtDesc.BorderStyle = BorderStyle.FixedSingle;
+            this.Controls.Add(txtDesc);
 
             Label lblMsg = new Label();
             lblMsg.Font = new Font("Segoe UI", 9);
@@ -93,34 +93,28 @@ namespace BankingSystem
             lblMsg.Size = new Size(355, 22);
             this.Controls.Add(lblMsg);
 
-            Button btnCek = new Button();
-            btnCek.Text = "PARA ÇEK";
-            btnCek.Font = new Font("Segoe UI", 11, FontStyle.Bold);
-            btnCek.Size = new Size(355, 45);
-            btnCek.Location = new Point(40, 330);
-            btnCek.BackColor = Color.FromArgb(220, 53, 69);
-            btnCek.ForeColor = Color.White;
-            btnCek.FlatStyle = FlatStyle.Flat;
-            btnCek.FlatAppearance.BorderSize = 0;
-            btnCek.Cursor = Cursors.Hand;
-            btnCek.Click += (s, e) =>
+            Button btnWithdraw = new Button();
+            btnWithdraw.Text = "WITHDRAW";
+            btnWithdraw.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            btnWithdraw.Size = new Size(355, 45);
+            btnWithdraw.Location = new Point(40, 330);
+            btnWithdraw.BackColor = Color.FromArgb(220, 53, 69);
+            btnWithdraw.ForeColor = Color.White;
+            btnWithdraw.FlatStyle = FlatStyle.Flat;
+            btnWithdraw.FlatAppearance.BorderSize = 0;
+            btnWithdraw.Cursor = Cursors.Hand;
+            btnWithdraw.Click += (s, e) =>
             {
-                if (cmbHesap.SelectedIndex < 0) { lblMsg.ForeColor = Color.Red; lblMsg.Text = "⚠ Hesap seçin!"; return; }
-                decimal tutar;
-                if (!decimal.TryParse(txtTutar.Text, out tutar) || tutar <= 0)
-                {
-                    lblMsg.ForeColor = Color.Red; lblMsg.Text = "⚠ Geçerli tutar girin!"; return;
-                }
+                if (cmbAcc.SelectedIndex < 0) { lblMsg.ForeColor = Color.Red; lblMsg.Text = "Please select an account!"; return; }
+                decimal amount;
+                if (!decimal.TryParse(txtAmount.Text, out amount) || amount <= 0)
+                { lblMsg.ForeColor = Color.Red; lblMsg.Text = "Please enter a valid amount!"; return; }
                 string msg;
-                bool ok = bank.Withdraw(accounts[cmbHesap.SelectedIndex].AccountID, tutar, txtAciklama.Text, out msg);
-                if (ok)
-                {
-                    MessageBox.Show($"✅ {msg}", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    this.Close();
-                }
-                else { lblMsg.ForeColor = Color.Red; lblMsg.Text = $"⚠ {msg}"; }
+                if (bank.Withdraw(accounts[cmbAcc.SelectedIndex].AccountID, amount, txtDesc.Text, out msg))
+                { MessageBox.Show(msg, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information); this.Close(); }
+                else { lblMsg.ForeColor = Color.Red; lblMsg.Text = msg; }
             };
-            this.Controls.Add(btnCek);
+            this.Controls.Add(btnWithdraw);
         }
 
         private void InitializeComponent() { this.SuspendLayout(); this.ResumeLayout(false); }

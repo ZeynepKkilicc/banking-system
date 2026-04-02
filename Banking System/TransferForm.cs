@@ -17,7 +17,7 @@ namespace BankingSystem
 
         private void BuildUI()
         {
-            this.Text = "🔄 Transfer";
+            this.Text = "Transfer";
             this.Size = new Size(440, 470);
             this.StartPosition = FormStartPosition.CenterParent;
             this.BackColor = Color.FromArgb(240, 244, 248);
@@ -31,19 +31,17 @@ namespace BankingSystem
             this.Controls.Add(header);
 
             Label lblH = new Label();
-            lblH.Text = "🔄 Hesaplar Arası Transfer";
-            lblH.Font = new Font("Segoe UI", 13, FontStyle.Bold);
+            lblH.Text = "Transfer Funds";
+            lblH.Font = new Font("Segoe UI", 14, FontStyle.Bold);
             lblH.ForeColor = Color.White;
             lblH.AutoSize = true;
             lblH.Location = new Point(20, 15);
             header.Controls.Add(lblH);
 
             var myAccounts = bank.GetAccountsByCustomer(bank.LoggedInCustomer.CustomerID);
-            var allAccounts = bank.GetAllAccounts();
 
-            // Gönderen
             Label lblFrom = new Label();
-            lblFrom.Text = "Gönderen Hesap";
+            lblFrom.Text = "From Account";
             lblFrom.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             lblFrom.ForeColor = Color.FromArgb(60, 60, 100);
             lblFrom.AutoSize = true;
@@ -56,13 +54,12 @@ namespace BankingSystem
             cmbFrom.Location = new Point(40, 104);
             cmbFrom.DropDownStyle = ComboBoxStyle.DropDownList;
             foreach (var acc in myAccounts)
-                cmbFrom.Items.Add($"{acc.AccountNumber} – ₺{acc.Balance:N2}");
+                cmbFrom.Items.Add($"{acc.AccountNumber} – ${acc.Balance:N2}");
             if (cmbFrom.Items.Count > 0) cmbFrom.SelectedIndex = 0;
             this.Controls.Add(cmbFrom);
 
-            // Alıcı hesap numarası
             Label lblTo = new Label();
-            lblTo.Text = "Alıcı Hesap Numarası (örn: TRK-10001)";
+            lblTo.Text = "To Account Number (e.g. ACC-10001)";
             lblTo.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             lblTo.ForeColor = Color.FromArgb(60, 60, 100);
             lblTo.AutoSize = true;
@@ -76,37 +73,35 @@ namespace BankingSystem
             txtTo.BorderStyle = BorderStyle.FixedSingle;
             this.Controls.Add(txtTo);
 
-            // Tutar
-            Label lblTutar = new Label();
-            lblTutar.Text = "Transfer Tutarı (₺)";
-            lblTutar.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-            lblTutar.ForeColor = Color.FromArgb(60, 60, 100);
-            lblTutar.AutoSize = true;
-            lblTutar.Location = new Point(40, 226);
-            this.Controls.Add(lblTutar);
+            Label lblAmount = new Label();
+            lblAmount.Text = "Amount ($)";
+            lblAmount.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblAmount.ForeColor = Color.FromArgb(60, 60, 100);
+            lblAmount.AutoSize = true;
+            lblAmount.Location = new Point(40, 226);
+            this.Controls.Add(lblAmount);
 
-            TextBox txtTutar = new TextBox();
-            txtTutar.Font = new Font("Segoe UI", 11);
-            txtTutar.Size = new Size(355, 35);
-            txtTutar.Location = new Point(40, 248);
-            txtTutar.BorderStyle = BorderStyle.FixedSingle;
-            this.Controls.Add(txtTutar);
+            TextBox txtAmount = new TextBox();
+            txtAmount.Font = new Font("Segoe UI", 11);
+            txtAmount.Size = new Size(355, 35);
+            txtAmount.Location = new Point(40, 248);
+            txtAmount.BorderStyle = BorderStyle.FixedSingle;
+            this.Controls.Add(txtAmount);
 
-            // Açıklama
-            Label lblAciklama = new Label();
-            lblAciklama.Text = "Açıklama (opsiyonel)";
-            lblAciklama.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-            lblAciklama.ForeColor = Color.FromArgb(60, 60, 100);
-            lblAciklama.AutoSize = true;
-            lblAciklama.Location = new Point(40, 298);
-            this.Controls.Add(lblAciklama);
+            Label lblDesc = new Label();
+            lblDesc.Text = "Description (optional)";
+            lblDesc.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblDesc.ForeColor = Color.FromArgb(60, 60, 100);
+            lblDesc.AutoSize = true;
+            lblDesc.Location = new Point(40, 298);
+            this.Controls.Add(lblDesc);
 
-            TextBox txtAciklama = new TextBox();
-            txtAciklama.Font = new Font("Segoe UI", 11);
-            txtAciklama.Size = new Size(355, 35);
-            txtAciklama.Location = new Point(40, 320);
-            txtAciklama.BorderStyle = BorderStyle.FixedSingle;
-            this.Controls.Add(txtAciklama);
+            TextBox txtDesc = new TextBox();
+            txtDesc.Font = new Font("Segoe UI", 11);
+            txtDesc.Size = new Size(355, 35);
+            txtDesc.Location = new Point(40, 320);
+            txtDesc.BorderStyle = BorderStyle.FixedSingle;
+            this.Controls.Add(txtDesc);
 
             Label lblMsg = new Label();
             lblMsg.Font = new Font("Segoe UI", 9);
@@ -115,7 +110,7 @@ namespace BankingSystem
             this.Controls.Add(lblMsg);
 
             Button btnTransfer = new Button();
-            btnTransfer.Text = "TRANSFER YAP";
+            btnTransfer.Text = "TRANSFER";
             btnTransfer.Font = new Font("Segoe UI", 11, FontStyle.Bold);
             btnTransfer.Size = new Size(355, 45);
             btnTransfer.Location = new Point(40, 393);
@@ -126,22 +121,16 @@ namespace BankingSystem
             btnTransfer.Cursor = Cursors.Hand;
             btnTransfer.Click += (s, e) =>
             {
-                if (cmbFrom.SelectedIndex < 0) { lblMsg.ForeColor = Color.Red; lblMsg.Text = "⚠ Gönderen hesap seçin!"; return; }
+                if (cmbFrom.SelectedIndex < 0) { lblMsg.ForeColor = Color.Red; lblMsg.Text = "Please select a source account!"; return; }
                 var toAcc = bank.FindAccountByNumber(txtTo.Text.Trim());
-                if (toAcc == null) { lblMsg.ForeColor = Color.Red; lblMsg.Text = "⚠ Alıcı hesap bulunamadı!"; return; }
-                decimal tutar;
-                if (!decimal.TryParse(txtTutar.Text, out tutar) || tutar <= 0)
-                {
-                    lblMsg.ForeColor = Color.Red; lblMsg.Text = "⚠ Geçerli tutar girin!"; return;
-                }
+                if (toAcc == null) { lblMsg.ForeColor = Color.Red; lblMsg.Text = "Target account not found!"; return; }
+                decimal amount;
+                if (!decimal.TryParse(txtAmount.Text, out amount) || amount <= 0)
+                { lblMsg.ForeColor = Color.Red; lblMsg.Text = "Please enter a valid amount!"; return; }
                 string msg;
-                bool ok = bank.Transfer(myAccounts[cmbFrom.SelectedIndex].AccountID, toAcc.AccountID, tutar, txtAciklama.Text, out msg);
-                if (ok)
-                {
-                    MessageBox.Show($"✅ {msg}", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    this.Close();
-                }
-                else { lblMsg.ForeColor = Color.Red; lblMsg.Text = $"⚠ {msg}"; }
+                if (bank.Transfer(myAccounts[cmbFrom.SelectedIndex].AccountID, toAcc.AccountID, amount, txtDesc.Text, out msg))
+                { MessageBox.Show(msg, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information); this.Close(); }
+                else { lblMsg.ForeColor = Color.Red; lblMsg.Text = msg; }
             };
             this.Controls.Add(btnTransfer);
         }
