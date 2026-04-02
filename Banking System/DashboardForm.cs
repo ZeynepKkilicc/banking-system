@@ -18,6 +18,7 @@ namespace BankingSystem
 
         private void BuildUI()
         {
+            this.Controls.Clear();
             this.Text = $"🏦 Banking System – Hoş geldin, {bank.LoggedInCustomer.FullName}";
             this.Size = new Size(800, 580);
             this.StartPosition = FormStartPosition.CenterScreen;
@@ -101,9 +102,9 @@ namespace BankingSystem
             lblMenu.Location = new Point(30, 205);
             this.Controls.Add(lblMenu);
 
-            string[] icons = { "🏦", "➕", "💰", "💸", "🔄", "📋" };
+            string[] icons  = { "🏦", "➕", "💰", "💸", "🔄", "📋" };
             string[] titles = { "Hesaplarım", "Hesap Aç", "Para Yatır", "Para Çek", "Transfer", "İşlem Geçmişi" };
-            Color[] colors = {
+            Color[]  colors = {
                 Color.FromArgb(26, 86, 219),
                 Color.FromArgb(5, 150, 105),
                 Color.FromArgb(217, 119, 6),
@@ -111,18 +112,24 @@ namespace BankingSystem
                 Color.FromArgb(124, 58, 237),
                 Color.FromArgb(37, 99, 235)
             };
+            Action[] actions = {
+                () => OpenForm(new AccountListForm(bank)),
+                () => OpenForm(new OpenAccountForm(bank)),
+                () => OpenForm(new DepositForm(bank)),
+                () => OpenForm(new WithdrawForm(bank)),
+                () => OpenForm(new TransferForm(bank)),
+                () => OpenForm(new TransactionHistoryForm(bank))
+            };
 
             for (int i = 0; i < icons.Length; i++)
             {
-                int col = i % 3;
-                int row = i / 3;
-                Panel card = CreateMenuCard(icons[i], titles[i], colors[i]);
-                card.Location = new Point(30 + col * 250, 235 + row * 130);
+                Panel card = CreateMenuCard(icons[i], titles[i], colors[i], actions[i]);
+                card.Location = new Point(30 + (i % 3) * 250, 235 + (i / 3) * 130);
                 this.Controls.Add(card);
             }
         }
 
-        private Panel CreateMenuCard(string icon, string title, Color color)
+        private Panel CreateMenuCard(string icon, string title, Color color, Action onClick)
         {
             Panel card = new Panel();
             card.Size = new Size(225, 105);
@@ -152,18 +159,20 @@ namespace BankingSystem
 
             card.MouseEnter += (s, e) => card.BackColor = Color.FromArgb(245, 247, 255);
             card.MouseLeave += (s, e) => card.BackColor = Color.White;
-            card.Click += (s, e) =>
-                MessageBox.Show($"'{title}' yakında eklenecek!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+            card.Click += (s, e) => onClick();
             foreach (Control c in card.Controls)
             {
                 c.MouseEnter += (s, e) => card.BackColor = Color.FromArgb(245, 247, 255);
                 c.MouseLeave += (s, e) => card.BackColor = Color.White;
-                c.Click += (s, e) =>
-                    MessageBox.Show($"'{title}' yakında eklenecek!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                c.Click += (s, e) => onClick();
             }
-
             return card;
+        }
+
+        private void OpenForm(Form form)
+        {
+            form.ShowDialog(this);
+            BuildUI(); // Bakiyeyi yenile
         }
 
         private void InitializeComponent()
